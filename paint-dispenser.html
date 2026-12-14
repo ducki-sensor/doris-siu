@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ME360 | Doris Siu</title>
+    <link rel="stylesheet" href="../style.css">
+</head> 
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">D.SIU</a>
+        <input type="checkbox" id="nav-trigger" class="menu-toggle">
+        <label for="nav-trigger" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#project">Project Menu</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact" class="nav-contact">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <section class="hero-split">
+            <div class="hero-content">
+                <h1>Paint Dispenser - Cartesian Motion Project</h1>
+                <p>
+                    We created a 3 degrees of freedom device that dispenses plaster in order to generate 3 dimensional paintings.
+                </p>
+
+                 <div class="tag-cloud">
+                    <span class="tag">Stepper Motor Control</span>
+                    <span class="tag">Arduino Embedded Coding</span>
+                    <span class="tag">Tolerance Design</span>
+                </div>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <label>Role</label>
+                        <span>Mechanical</span>
+                    </div>
+                </div>
+            </div>
+
+             <div class="hero-img">
+                <img src="PortPhotos\Material for Portfolio\paint-dispenser\paint-dispenser-top-view no back.png">
+            </div>
+
+        </section>
+
+        <section class="details">
+            <h3>Idea Generation</h3>
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\paint-dispenser\better sketch of idea.jpg">
+                    <p>Green boxes represent stepper motors; White boxes represent carrier on the belts (belts are not shown); The black bars represent aluminum bars</p>
+                </div>
+                
+                <p>I generated the idea to create a plaster dispenser that makes 3-dimensional paintings. Based on information learned from working through the <a href="foamplotter.html">foam plotter exercise</a>, I drew this initial sketch to guide our design process.</p>
+                <p>In the sketch, 3 steppers motors construct 3 degrees of freedom in the XYZ direction. The x and y steppers turn their respective belt, adjusting the position of the carriers on their attached aluminum bars across their respective axis.
+                    The end effector attached on the z-direction motor pushes the plunger, which in turn presses plaster out from the syringe. The plaster would be dispensed onto an 8" x 8" canvas to create the aforementioned 3-D painting.</p>
+            
+            <h3>Prototyping Process</h3>
+                <h4>1. CAD modeling & 3D printing</h4>
+                <p>I designed the piece that attaches the motors to the base plate and the carriers with a 3 mm tolerance for 3D printing. The team and I went through mutiple designs, tolerances, and fit testing with our respective 3D prints to adjust the models to our projects' needs.</p>
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\paint-dispenser\motor attacher cad.png">
+                    <p>Onshape CAD of the motor attacher</p>
+                </div>
+
+                <h4>2. Physical Assembly</h4>
+                <p>Using a bandsaw and a staple gun, I made the base of the device out of wood. Combined with the 3D prints, a physical assembly of all the mechanical parts were manufactured.</p>
+
+                <h4>3. Coding Electronics</h4>
+                <p>As a final step, electronics are wired together and embedded code was uploaded to the Arduino Uno. </p>
+
+
+            <h3>Video Demo</h3>
+
+            <div class="media-wrap">
+                <video controls autoplay muted playsinline>
+                    <source src="PortPhotos\Material for Portfolio\paint-dispenser\demo day - 3x speed.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p style="max-width: 400px;">Video: Demostration of paint dispenser device function (in 3x speed)</p>
+            </div>
+
+
+        </section>
+
+    </main>
+
+    <footer class="nav-footer">
+        <a href="me360.html">❮ ME360 - Electromechanical Design</a>
+    </footer>
+
+</body>
+</html>

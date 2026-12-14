@@ -471,10 +471,9 @@ h1 {
     }
 
     .details h4 {
-        font-size: 1.1rem;
-        text-transform: uppercase;
-        text-align: left;
-        color: var(--smalltext);
+        font-size: 1.2rem;
+        text-align: center;
+        color: black;
         margin: 1.7rem 0 0;
     }
     

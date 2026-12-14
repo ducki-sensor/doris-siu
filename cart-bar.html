@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ME360 | Doris Siu</title>
+    <link rel="stylesheet" href="../style.css">
+    <!-- Code block: syntax highlighting + styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/arduino.min.js"></script>
+    <style>
+        .code-card { max-width: 860px; margin: 1.5rem auto; border-radius: 10px; overflow: hidden; background: #282c34; box-shadow: 0 4px 18px rgba(0,0,0,.18); text-align: left; }
+        .code-header { display: flex; justify-content: space-between; align-items: center; padding: .55rem .9rem; background: #21252b; color: #abb2bf; font: 600 .85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .code-header .dots span { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+        .code-header .dots span:nth-child(1) { background: #ff5f56; }
+        .code-header .dots span:nth-child(2) { background: #ffbd2e; }
+        .code-header .dots span:nth-child(3) { background: #27c93f; }
+        .copy-btn { border: 1px solid #4b5263; background: transparent; color: #abb2bf; padding: .25rem .7rem; border-radius: 6px; cursor: pointer; font: inherit; }
+        .copy-btn:hover { background: #323844; color: #fff; }
+        .code-card pre { margin: 0; max-height: 520px; overflow: auto; background: transparent; }
+        .code-card pre code { display: block; padding: 1rem 1.1rem; background: transparent; font: .88rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    </style>
+</head> 
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">D.SIU</a>
+        <input type="checkbox" id="nav-trigger" class="menu-toggle">
+        <label for="nav-trigger" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#project">Project Menu</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact" class="nav-contact">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <section class="hero-split">
+            <div class="hero-content">
+                <h1>Motor Speed Control</h1>
+                <p>
+                    The goal of this project was to design a system that carries a 1-foot vertical prismatic bar (8020 1010 aluminum extrusion) across a distance of 5 to 10 ft and back, stop to stop, without toppling it. The bar stands on a horizontal platform and is supported by its bottom face only, with no glue, fasteners or side supports. The objective was to minimize the total time. 
+                </p>
+
+                <p>
+                    The work had an individual part (a multibody dynamic simulation in SolidWorks Motion) and a team part (a physical prototype with closed-loop speed control on an Arduino).
+                    The cart passed the 10 ft and back test; we are still waiting on results for our placement in the competition to travel 5 ft and back for the in-class competition.</p>
+                
+                <div class="tag-cloud">
+                    <span class="tag">Solidworks Assembly</span>
+                    <span class="tag">Motion Analysis</span>
+                    <span class="tag">Animation/Simulation</span>
+                    <span class="tag">Arduino Embedded Coding</span>
+                </div>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <label>Role</label>
+                        <span>Mechanical/Coding</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-img">
+                <img src="PortPhotos\Material for Portfolio\cart-bar\top view 2 transparent.png">
+            </div>
+
+        </section>
+
+        <section class="details">
+
+            <h2>Individual Component</h2>
+
+                <h4>Stage 1 - Theoretical acceleration</h4>
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\cart-bar\amax calc.jpeg">
+                </div>
+                <p>The theoretical maximum horizontal acceleration without tipping the bar over is 32.15 in/s<sup>2</sup>.</p>
+
+                <h4>Stage 2 - Assembly creation</h4>
+                <p>I built three parts in SolidWorks (inch-pound-second units) and combined them in an assembly:</p>
+                <ul class="detail-list">
+                    <li>Floor (fixed in place)</li>
+                    <li>Platform (with a 1" x 1" square in sketch on the top face to mark where the bar sits)</li>
+                    <li>Bar (1" x 1" x 12" solid square bar in 6061 aluminum) </li>
+                </ul>
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\cart-bar\stage 2.png" alt="stage 2">
+                </div>
+
+                <h4>Stage 3 - Motion model</h4>
+                <div class="media-wrap">
+                    <video autoplay loop muted playsinline>
+                        <source src="PortPhotos\Material for Portfolio\cart-bar\stage 3 wo sketch.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <p>Various levels of acceleration were tested and the best is found to be 32.17 in/s<sup>2</sup>, where the reaction force in the Y direction bewteen the bar and the platform is nearly 0 lbf (7.36E-05 lbf). </p>
+
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\cart-bar\acceleration vs time graph.png">
+                    <p>Accerelation vs. time graph at 32.17 in/s<sup>2</sup></p>
+                </div>
+
+                <p>The theoretical maximum horizontal acceleration from Solidworks matches closely with the hand calculated theoretical maximum acceleration.</p>
+
+                <h4>Stage 4 - Rotary motor and wheels</h4>
+                <div class="media-wrap">
+                    <video autoplay loop muted playsinline>
+                        <source src="PortPhotos\Material for Portfolio\cart-bar\cart assembly with wheels.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <p>The wheels rotate together through gear mates, and the system rolls across the floor through a rack and pinion mate between the front wheel and the floor. Lastly, the linear motor from stage 3 was replaced with a rotary motor to the same front wheel.</p>
+
+
+                <h4>Stage 5 - Determine the optimal velocity profile</h4>
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\cart-bar\displacement chart.png" alt="stage 2">
+                    <p>Displacement vs. time graph</p>
+                </div>
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\cart-bar\velocity chart.png" alt="stage 2">
+                    <p>Velocity vs. time graph</p>
+                </div>
+
+                <p>In the simulation, the cart moves smoothly from -13" to -141" and back to -13" in over 8 s. It starts, reverses (at 4 s) and stops at rest, so it returns exactly to its starting point. 
+                    Speed ramps up and down in straight lines at the previously determined max horizontal accerelation of 32 in/s², reaching a velocity peak of about 63 in/s with a short hold at each peak. It passes through zero at 4 s, when the cart reverses.</p>
+                
+            <h2>Team Component - Class Competition</h2>
+
+            <h4>Physical Design & Construction</h4>
+                <div class="media-wrap">
+                    <img src="PortPhotos\Material for Portfolio\cart-bar\top view 2.jpg">
+                    <p>Image of the completed prototype</p>
+                </div>
+            
+                <p><strong>Wheels:</strong> We determined that a wheel diameter of 4.7 in was optimal for our cart model.</p>
+                <div class="media-wrap">
+                    <img style="max-width: 50%;" src="PortPhotos\Material for Portfolio\cart-bar\cad of 4.7in wheel.png">
+                    <p>CAD model of the wheel</p>
+                </div>
+
+                <p><strong>Platform/Base:</strong> The prototype is to be tested on the floor of the ME360 Classroom, which is not completely even like in the ideal world. Therefore, the base is created to be longer on it's traveling axis so that any vertical/angular displacement from the bumps doesn't affect the cart and bar as much.</p>
+                <p><strong>Axles:</strong> Axles are mounted to the baseplate by a custom designed 3D printed attacher. The motor powered 2 wheel drive on one of the axles via a belt and a pulley.</p>
+
+            <h4>Circuit & Wiring</h4>
+                <ul class="detail-list">
+                    <li>Encoder channels A and B go to Arduino pins 2 and 3, which support interrupts, with the encoder powered from 5 V and ground.</li>
+                    <li>Two PWM pins (5 and 6) drive the motor through the power amplifier board, one for each direction.</li>
+                    <li>A 12 V adapter powers the motor through the amplifier board, and all grounds are shared.</li>
+                </ul>
+
+            <h4>Control Strategy</h4>
+            <p>The cart follows the velocity profile from Stage 5, so the controller tracks a reference speed that changes over time, not a constant speed. The sketch does the following:</p>
+            <ul class="detail-list">
+                <li>Plan the profile at startup from the travel distance, wheel diameter, acceleration limit and the motor's maximum speed. It computes the acceleration, cruise and braking phases for the out leg and the return leg.</li>
+                <li>Measure speed by counting encoder pulses on an interrupt (240 counts per revolution, 1.5 degrees per count) over each 100 ms control period.</li>
+                <li>Compute the motor command with feedforward plus proportional control:
+                    <br><i>PWM</i> = <i>k</i><sub>ff</sub> &middot; <i>rpm</i><sub>ref</sub> + <i>K</i><sub>P</sub> &middot; (<i>rpm</i><sub>ref</sub> &minus; <i>rpm</i><sub>measured</sub>),
+                    where <i>k</i><sub>ff</sub> = 255/<i>rpm</i><sub>max</sub>
+                <li>Start by itself a few seconds after power-up, so the cart can run without a laptop.</li>
+            </ul>
+
+            <h4>Arduino Code</h4>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>Cart_profile_control.ino</span>
+                    <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+                </div>
+<pre><code class="language-arduino">const int encA = 2;
+const int encA = 2;
+const int encB = 3;
+const int motorRED = 5;
+const int motorBLK = 6;
+
+const unsigned long START_DELAY_MS = 5000;
+const bool   SMOOTH         = true;
+const bool   ONE_WAY        = false;
+const double PAUSE_S        = 0.0;
+const double DIST_FT        = 6;
+const double WHEEL_D_IN     = 4.7;
+const double A_MAX          = 21;
+const double RETURN_ACCEL_RATIO = 0.5;
+const double RETURN_DIST_RATIO = 0.8;
+const double MOTOR_MAX_RPM  = 240.0;
+const double SPEED_MARGIN   = 0.85;
+const double COUNTS_PER_REV = 240.0;
+const double KP             = 0.2;
+const unsigned long CONTROL_MS = 100;
+
+volatile long counter = 0;
+
+double R, dist, tEnd, kff;
+double distLeg[2];
+double vpk[2], Tacc[2], Tcr[2], Tleg[2], aLeg[2];
+
+unsigned long t0, lastTick;
+long lastCount = 0, peakCount = 0;
+bool finished = false;
+
+void countPulse() {
+  if (digitalRead(encB) == HIGH)
+    counter++;
+  else
+    counter--;
+}
+
+void planLeg(int i, double a, double d, double vmaxLin) {
+  if (SMOOTH) {
+    double T = sqrt(2.0 * PI * d / a);
+    double tSpeed = 2.0 * d / vmaxLin;
+    if (tSpeed > T) T = tSpeed;
+    Tleg[i] = T;
+    vpk[i] = 2.0 * d / T;
+    Tacc[i] = T / 2.0;
+    Tcr[i] = 0.0;
+    aLeg[i] = vpk[i] * PI / T;
+  } else {
+    double v = sqrt(a * d);
+    double tc = 0.0;
+    if (v > vmaxLin) {
+      v = vmaxLin;
+      tc = (d - v * v / a) / v;
+    }
+    vpk[i] = v;
+    Tacc[i] = v / a;
+    Tcr[i] = tc;
+    Tleg[i] = 2.0 * Tacc[i] + tc;
+    aLeg[i] = a;
+  }
+}
+
+void planProfile() {
+  R = WHEEL_D_IN / 2.0;
+  dist = DIST_FT * 12.0;
+  double vmaxLin = MOTOR_MAX_RPM * SPEED_MARGIN * 2.0 * PI / 60.0 * R;
+  distLeg[0] = dist;
+  distLeg[1] = dist * RETURN_DIST_RATIO;
+  planLeg(0, A_MAX, distLeg[0], vmaxLin);
+  planLeg(1, A_MAX * RETURN_ACCEL_RATIO, distLeg[1], vmaxLin);
+  tEnd = ONE_WAY ? Tleg[0] : Tleg[0] + PAUSE_S + Tleg[1];
+  kff = 255.0 / MOTOR_MAX_RPM;
+}
+
+double legShape(int i, double u) {
+  if (SMOOTH) return 0.5 * vpk[i] * (1.0 - cos(2.0 * PI * u / Tleg[i]));
+  if (u < Tacc[i]) return aLeg[i] * u;
+  if (u < Tacc[i] + Tcr[i]) return vpk[i];
+  return vpk[i] - aLeg[i] * (u - Tacc[i] - Tcr[i]);
+}
+
+double targetVel(double t) {
+  if (t < Tleg[0]) return legShape(0, t);
+  if (ONE_WAY) return 0.0;
+  double u = t - Tleg[0] - PAUSE_S;
+  if (u >= 0.0 && u < Tleg[1]) return -legShape(1, u);
+  return 0.0;
+}
+
+void drive(double pwm) {
+  if (pwm > 255) pwm = 255;
+  if (pwm < -255) pwm = -255;
+  if (pwm >= 0) {
+    analogWrite(motorBLK, int(pwm));
+    analogWrite(motorRED, 0);
+  } else {
+    analogWrite(motorRED, int(-pwm));
+    analogWrite(motorBLK, 0);
+  }
+}
+
+void setup() {
+  pinMode(encA, INPUT);
+  pinMode(encB, INPUT);
+  pinMode(motorRED, OUTPUT);
+  pinMode(motorBLK, OUTPUT);
+  attachInterrupt(digitalPinToInterrupt(encA), countPulse, RISING);
+
+  Serial.begin(115200);
+  planProfile();
+
+  Serial.println("Profile plan:");
+  Serial.print("  peak speed out/back (in/s):   "); Serial.print(vpk[0]); Serial.print(" / "); Serial.println(vpk[1]);
+  Serial.print("  peak accel out/back (in/s^2): "); Serial.print(aLeg[0]); Serial.print(" / "); Serial.println(aLeg[1]);
+  Serial.print("  total time (s):               "); Serial.println(tEnd);
+  Serial.print("  peak motor rpm (out):         "); Serial.println(vpk[0] / R * 60.0 / (2.0 * PI));
+  Serial.println("Starting after delay.");
+  delay(START_DELAY_MS);
+
+  noInterrupts();
+  lastCount = counter;
+  interrupts();
+  t0 = millis();
+  lastTick = t0;
+  Serial.println("t(s), target_rpm, measured_rpm, pwm");
+}
+
+void loop() {
+  if (finished) return;
+
+  unsigned long now = millis();
+  if (now - lastTick < CONTROL_MS) return;
+  lastTick += CONTROL_MS;
+
+  noInterrupts();
+  long c = counter;
+  interrupts();
+
+  double w = double(c - lastCount) / (CONTROL_MS / 1000.0) * 60.0 / COUNTS_PER_REV;
+  lastCount = c;
+  if (c > peakCount) peakCount = c;
+
+  double t = (now - t0) / 1000.0;
+  double wref = targetVel(t) / R * 60.0 / (2.0 * PI);
+  double pwm = kff * wref + KP * (wref - w);
+
+  if (t > tEnd) {
+    drive(0);
+    finished = true;
+    Serial.println("Done.");
+    Serial.print("Final count: "); Serial.println(c);
+    Serial.print("Peak count: "); Serial.print(peakCount);
+    Serial.print("  expected: ");
+    Serial.println(dist / (PI * WHEEL_D_IN) * COUNTS_PER_REV);
+    Serial.print("Expected final count: ");
+    Serial.println((ONE_WAY ? dist : dist - distLeg[1]) / (PI * WHEEL_D_IN) * COUNTS_PER_REV);
+    return;
+  }
+
+  drive(pwm);
+  Serial.print(t); Serial.print(", ");
+  Serial.print(wref); Serial.print(", ");
+  Serial.print(w); Serial.print(", ");
+  Serial.println(int(pwm));
+}</code></pre>
+            </div>
+
+            <h4>Testing</h4>
+
+            <p>We initially used the spec sheet for Tronsun Motor Model 25GA370 to do our calculations, which specified the motor to have 240 RPM; However, the DC motors do not all have the exact same gear ratio, thus causing the real physical system to behave differently from the predicted numbers. 
+                Additionally, because of other real life uncertainties (such as drag force from air, friction force from the ground, bumps on the classroom floor, uneven weight distribution of the components on the cart), multiple rounds of testing were conducted to adjust the control of the cart and find the real maximum acceleration without tipping the bar over.</p>
+            <p>Through testing, we found the following issues and came out with their respective solutions:</p> 
+            <ul class="detail-list">
+                <li>Acceleration is greater on the way back, causing the bar to tip over &rarr; Add in a code a ratio that makes the coming back acceleration a fraction of the going forward acceleration</li>
+                <li>Cart consistently overshoot in distance when coming back &rarr; Add in a code a ratio that makes the coming back distance a fraction of the going forward distance</li>
+                <li>Wheels tend to slip &rarr; To increase friction, we added rubber bands around the circumference of the wheels</li>
+            </ul>
+
+            <p>Through testing, the optimal acceleartion was determined to be 21 in/s<sup>2</sup></p>
+
+
+            <h4>Video Demo</h4>
+                <div class="media-wrap">
+                    <video controls autoplay muted playsinline>
+                        <source src="PortPhotos\Material for Portfolio\cart-bar\10ft.MOV" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="max-width: 400px;">Video: Demostration of motor controlled cart function at 10 ft of distance</p>
+                </div>
+                <div class="media-wrap">
+                    <video controls autoplay muted playsinline>
+                        <source src="PortPhotos\Material for Portfolio\cart-bar\5ft.MOV" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="max-width: 400px;">Video: Demostration of motor controlled cart function at 5 ft of distance</p>
+                </div>
+
+
+        </section>
+
+        </main>
+
+    <footer class="nav-footer">
+        <a href="me360.html">❮ ME360 - Electromechanical Design</a>
+    </footer>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn) {
+            var text = btn.closest('.code-card').querySelector('code').innerText;
+            navigator.clipboard.writeText(text).then(function () {
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+            });
+        }
+    </script>
+
+</body>
+</html>
