@@ -526,6 +526,35 @@ h1 {
         background: var(--line);
     }
 
+    .detail-list-ol {
+    list-style: none;
+    counter-reset: detail-counter;
+    padding: 0;
+    margin: 1rem auto 2rem;
+    text-align: left;
+    max-width: 660px;
+}
+
+.detail-list-ol li {
+    counter-increment: detail-counter;
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.8rem;
+    color: black;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.detail-list-ol li::before {
+    content: counter(detail-counter) ".";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: black;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
     /* Spec Table */
     .table-container {
         margin: 1.3rem auto 2.5rem;

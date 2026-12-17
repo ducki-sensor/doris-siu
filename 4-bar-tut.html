@@ -30,7 +30,7 @@
         <section class="hero-split">
             <div class="hero-content">
                 <h1>4 Bar Linkage Shipping Container Door - Mechanism Design</h1>
-                
+                <p>Goal: to design a door and a four-bar linkage that moves the door from the front end of a standard 40 ft ISO shipping container to a flat position on its roof. The linkage is anchored to the long side of the container, and the door must never pass through the container body. The final deliverable is a SolidWorks motion study showing the door moving between the two positions.</p>
 
                  <div class="tag-cloud">
                     <span class="tag">Math Illustration</span>
@@ -46,20 +46,110 @@
             </div>
 
             <div class="hero-img">
-                <img src="PortPhotos\Material for Portfolio\4-bar-tut\door thumbnail.png">
+                <img src="PortPhotos\Material for Portfolio\4-bar-tut\SOLIDWORKS Design Premium for Students 2026 SP4.1 - Academic Use Only - [container] 12_17_2026 3_11_02 PM.png">
             </div>
 
         </section>
 
         <section class="details">
 
+            <h3>Constraints</h3>
+            <div class="table-container">
+                <table class="trouble-table">
+                    <thead>
+                        <tr>
+                            <th>Constraint</th>
+                            <th>Requirement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Container size</td>
+                            <td>Standard 40 ft ISO container: 40 ft long × 8 ft wide × 8 ft 6 in tall (480 × 96 × 102 in)</td>
+                        </tr>
+                        <tr>
+                            <td>Door size</td>
+                            <td>Covers the full end of the container: 102 in tall × 96 in wide × 2 in thick</td>
+                        </tr>
+                        <tr>
+                            <td>Position 1</td>
+                            <td>Door upright against the front end of the container</td>
+                        </tr>
+                        <tr>
+                            <td>Position 2</td>
+                            <td>Door lying flat on the roof, with A on the left and B on the right</td>
+                        </tr>
+                        <tr>
+                            <td>Anchoring</td>
+                            <td>Both ground pivots must sit on the side wall of the container</td>
+                        </tr>
+                        <tr>
+                            <td>Clearance</td>
+                            <td>The door may not pass through the container at any point in the motion</td>
+                        </tr>
+                        <tr>
+                            <td>Interference</td>
+                            <td>Links and pins may not collide with each other during the motion</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Design Process</h3>
+            <p>I designed the mechanism in four stages, moving from a 2D skeleton to a working 3D motion model.</p>
+
+            <ol class="detail-list-ol">
+                <li>Research: looked up the standard ISO dimensions for a 40 ft container and sized the door to cover its end.</li>
+                <li>Skeleton design: built a 2D side view in Math Illustrations and used graphical linkage synthesis to find the ground pivots and link lengths.</li>
+                <li>Refinement: checked the motion for clearance and interference, then adjusted the pivot locations and door dimensions.</li>
+                <li>CAD and animation: modeled the container, door and links in SolidWorks, assembled them with mates, and drove the linkage with a rotary motor in a motion study.</li>
+            </ol>
+
+            <h3>Skeleton Design in Math Illustrations</h3>
+            <p>Here are the steps I took to create the 2D Design:</p>
+            <ol class="detail-list-ol">
+                <li>Draw the side profile of a standard shipping container, with the origin at the bottom of the door in its starting position.</li>
+                <li>Place the door positions by drawing them as lines of equal length at each position I wanted the door to pass through: one upright at the front end, one flat on the roof, and one more at a position in between. I labeled the door’s ends A and B, so each position has its own A, A′, A″ and B, B′, B″ points.</li>
+                <li>Draw perpendicular bisectors for A. I connected matching positions of point A (A to A′, A′ to A″) and drew the perpendicular bisector of each connecting line.</li>
+                <li>Find pivot for A. Every point on a perpendicular bisector is the same distance from both ends of the line, so the point where the A bisectors intersect is the same distance from all positions of A. That intersection is the ground pivot for link a.</li>
+                <li>Repeat for B with points B, B′ and B″</li>
+                <li>Insert the links by drawing a line between pivot for A and and point A. Repeat for B.</li>
+            </ol>
+
             <div class="media-wrap">
                 <video controls autoplay muted playsinline>
                     <source src="PortPhotos\Material for Portfolio\4-bar-tut\ME360 HW.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
+                <p>Video demo of the completed skeleton design</p>
             </div>
 
+            <h3>Refinements/Troubleshooting</h3>
+            <p>The first skeleton worked on paper, but I had to troubleshoot and make some changes before the design fit the constraints in 3D.</p>
+
+            <ul class="detail-list">
+                <li><strong>Door height:</strong> my first door was 100.5 in long, which left a 1.5 in gap at the top of the 102 in container. I lengthened it to 102 in to cover the full end and redid the synthesis for the new pin positions.</li>
+                <li><strong>Pin placement:</strong> in the 3D model the door is 2 in thick, with pins 1 in in from each end on the door’s centerline. This moved points A and B, so I recalculated the pivots and link lengths for the new pin locations.</li>
+                <li><strong>Pin-to-link interference:</strong> on the return stroke, link b passed within about 1.8 in of link a’s ground pin. I moved link a’s pivot lower and slightly back, which widened that gap to about 3.3 in. I also put the two links on different layers (0.5 in and 2 in out from the side wall) and shortened the pins that don’t need to reach the outer link, so link b can’t hit them.</li>
+            </ul>
+
+            <h3>Solidworks Model and Motion Study</h3>
+            <p>I built all the geometry in one multibody part, split it into separate parts, then assembled and animated them.</p>
+            <ol class="detail-list-ol">
+                <li><strong>Multibody part:</strong> modeled the container, door and both links as separate bodies in one part file, all in their starting positions. Pins were extruded from the container side wall and from the door’s side edge. Each link was sketched as a 3 in wide slot with pin holes at both ends, on its own offset plane.</li>
+                <li><strong>Separate parts:</strong> used Save Bodies to turn each body into its own part file and generate an assembly with everything already in place.</li>
+                <li><strong>Mates:</strong> fixed the container and floated the door and links. I used four concentric mates for the pin joints, distance mates to hold each link at its layer off the side wall, and a distance mate between link a and the door’s side face to stop the door sliding along its pins.</li>
+                <li><strong>Motion study:</strong> added a rotary motor at link a’s ground pivot that turns it 250.58° over 5 seconds. Basic Motion caused the door to jitter partway up, so I switched the study to Animation, which follows the mates exactly and gave a smooth result.</li>
+            </ol>
+
+            <div class="media-wrap">
+                <video controls autoplay loop muted playsinline>
+                    <source src="PortPhotos/Material for Portfolio/4-bar-tut/mechanism design.mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p>Video demo of the completed door mechanism model on Solidworks</p>
+            </div>
+            
 
         </section>
 
